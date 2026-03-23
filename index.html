@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>RIELL STORE | JASTEB PRODUCTS</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0a0c10;
+      font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Inter', sans-serif;
+      padding: 24px 16px 48px;
+      color: #eef2ff;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .store-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .store-header h1 {
+      font-size: 1.9rem;
+      background: linear-gradient(135deg, #FFD966, #FF8C42);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .store-header p {
+      color: #a1a9b8;
+      font-size: 0.9rem;
+      border-top: 1px solid #2a2e3a;
+      display: inline-block;
+      padding-top: 8px;
+    }
+
+    /* Layout dua kolom: kiri produk, kanan info promo */
+    .main-layout {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+
+    .products-section {
+      flex: 2;
+      min-width: 260px;
+    }
+
+    .promo-section {
+      flex: 1.2;
+      min-width: 260px;
+      background: #0f1219;
+      border-radius: 32px;
+      padding: 20px;
+      border: 1px solid #252a34;
+      height: fit-content;
+      position: sticky;
+      top: 20px;
+    }
+
+    .category {
+      margin-bottom: 48px;
+    }
+
+    .category-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: rgba(255, 140, 66, 0.15);
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 40px;
+      margin-bottom: 24px;
+      border-left: 4px solid #FF8C42;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background: #12151c;
+      border-radius: 28px;
+      padding: 18px 18px 20px;
+      transition: all 0.2s ease;
+      border: 1px solid #252a34;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      border-color: #FF8C42;
+      transform: translateY(-3px);
+      background: #161b24;
+    }
+
+    .product-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: #FF8C4222;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #FFB347;
+    }
+
+    .product-price {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #FFB347;
+      margin: 8px 0 4px;
+    }
+
+    .product-price small {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #8e9aaf;
+    }
+
+    .product-desc {
+      font-size: 0.8rem;
+      color: #b9c2d4;
+      margin: 10px 0 16px;
+      line-height: 1.4;
+      background: #1a1f2a;
+      padding: 8px 12px;
+      border-radius: 18px;
+    }
+
+    .btn-buy {
+      background: linear-gradient(95deg, #25D366, #128C7E);
+      border: none;
+      color: white;
+      font-weight: bold;
+      padding: 12px 0;
+      border-radius: 60px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+      box-shadow: 0 4px 10px rgba(37, 211, 102, 0.2);
+    }
+
+    .btn-buy:hover {
+      background: linear-gradient(95deg, #20b859, #0e6b5e);
+      transform: scale(0.98);
+    }
+
+    /* Promo section styling */
+    .promo-section h3 {
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+      color: #FFB347;
+      border-left: 3px solid #FF8C42;
+      padding-left: 12px;
+    }
+
+    .promo-box {
+      white-space: pre-line;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: #cbd5e6;
+      margin-top: 8px;
+    }
+
+    .promo-box hr {
+      border-color: #2a2f3c;
+      margin: 16px 0;
+    }
+
+    .list-item {
+      margin: 6px 0;
+      padding-left: 8px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid #22262f;
+      font-size: 0.75rem;
+      color: #6f788b;
+    }
+
+    @media (max-width: 860px) {
+      .main-layout {
+        flex-direction: column;
+      }
+      .promo-section {
+        position: static;
+        order: 2;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="store-header">
+    <h1>🔥 RIELL STORE × JASTEB 🔥</h1>
+    <p>𝗚𝗔𝗖𝗛𝗔 𝗝𝗔𝗦𝗧𝗘𝗕 • SPIN SAMPAI DAPET SULTAN</p>
+  </div>
+
+  <div class="main-layout">
+    <!-- Bagian Kiri: Daftar Produk dengan Tombol Buy -->
+    <div class="products-section" id="products-container"></div>
+
+    <!-- Bagian Kanan: Semua Promo / List Harga / Garansi (TAMPILAN WEB SAJA) -->
+    <div class="promo-section">
+      <h3>🎰 PROMO & INFORMASI</h3>
+      <div class="promo-box">
+        🎰 『 𝗝𝗔𝗦𝗧𝗘𝗕 𝗥𝗜𝗘𝗟𝗟 𝗦𝗧𝗢𝗥𝗘 』 🎰<br><br>
+        UBUR - UBUR IKAN LELE 🐟<br>
+        Gabut? 𝗚𝗔𝗖𝗛𝗔 𝗝𝗔𝗦𝗧𝗘𝗕 𝗔𝗝𝗔 𝗟𝗘𝗘 🔥<br>
+        Siapa tau sekali spin langsung DAPET AKUN GG / SULTAN / BERMAX 💎<br><br>
+        ⚡ Banyak yang awalnya cuma coba paket kecil<br>
+        eh malah repeat order karena dapet yang gacor 😱<br>
+        <hr>
+        💫 𝗟𝗜𝗦𝗧 𝗝𝗔𝗦𝗧𝗘𝗕 𝗩𝗜𝗜𝗣 💫<br>
+        <div class="list-item">3K • 130 RESS 🔥</div>
+        <div class="list-item">5K • 200 RESS 🔥</div>
+        <div class="list-item">7K • 250 RESS 🔥</div>
+        <div class="list-item">10K • 350 RESS 🔥</div>
+        <div class="list-item">15K • 450 RESS 🔥</div>
+        <div class="list-item">20K • 600 RESS 🔥</div>
+        <hr>
+        🏢 𝗟𝗜𝗦𝗧 𝗣𝗔𝗡𝗘𝗟 & 𝗧𝗜𝗠 𝗝𝗔𝗦𝗧𝗘𝗕<br>
+        <div class="list-item">• PT Jasteb : 5K</div>
+        <div class="list-item">• Admin PT Jasteb : 10K</div>
+        <div class="list-item">• Buy Panel Jasteb : 5K</div>
+        <div class="list-item">• Own Jasteb : 15K</div>
+        <div class="list-item">• Admin Own : 20K</div>
+        <div class="list-item">• Team Jasteb : 25K</div>
+        <div class="list-item">• Admin Team : 30K</div>
+        <hr>
+        🛡 𝗚𝗔𝗥𝗔𝗡𝗦𝗜 𝗥𝗜𝗘𝗟𝗟 𝗦𝗧𝗢𝗥𝗘<br>
+        ✔ Buy 7K+ (VIP)<br>
+        Jika belum hoki ➜ DIGANTI 300 RESS (1X)<br><br>
+        ✔ Buy 27K+ (VIP)<br>
+        Jika belum hoki ➜ DIGANTI SAMPAI DAPET<br><br>
+        ✔ FREE JEBOLIN VDA 🔓<br>
+        ✔ RESS MURNI, FRESH & DERES 💦<br>
+        ✔ PROSES AMAN + FAST RESPON ⚡<br>
+        <hr>
+        🎲 JASTEB = GAME HOKI<br>
+        Sekali hoki bisa langsung cuan gede / dapet akun mahal 💸<br>
+        <hr>
+        ⚙ 𝗦𝗬𝗦𝗧𝗘𝗠 𝗕𝗘𝗟𝗜<br>
+        TF ➜ Kirim Gmail ➜ Proses ➜ Done ✅<br><br>
+        📩 MINAT? LANGSUNG PM ADMIN<br>
+        🕒 TRX ON 24 JAM BY RIELL STORE 🔥
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    ⚡ 24 JAM NONSTOP | GARANSI HOKI | RESS MURNI 💎<br>
+    🎰 RIELL STORE OFFICIAL
+  </footer>
+</div>
+
+<script>
+  // Nomor WhatsApp tujuan (0895630124904 -> 62895630124904)
+  const WA_PHONE = "62895630124904";
+
+  // Fungsi untuk generate pesan WA (hanya order, tanpa list promo)
+  function buildWhatsAppMessage(product) {
+    // Format sesuai permintaan: 
+    // Halo Admin RIELL STORE
+    // 
+    // 🔥 Saya ingin *ORDER PRODUK* :
+    // ━━━━━━━━━━━━
+    // 📦 [nama produk]
+    // 💰 Harga : [harga]
+    // 📋 [deskripsi]
+    // ━━━━━━━━━━━━
+    // 
+    // 📌 Mohon info pembayaran
+    return `Halo Admin RIELL STORE
+
+🔥 Saya ingin *ORDER PRODUK* :
+━━━━━━━━━━━━
+📦 ${product.namaTampilan}
+💰 Harga : ${product.harga}
+📋 ${product.deskripsi}
+━━━━━━━━━━━━
+
+📌 Mohon info pembayaran`;
+  }
+
+  // Fungsi redirect WA
+  function buyNow(product) {
+    const fullMessage = buildWhatsAppMessage(product);
+    const encodedMsg = encodeURIComponent(fullMessage);
+    const waUrl = `https://wa.me/${WA_PHONE}?text=${encodedMsg}`;
+    window.open(waUrl, '_blank');
+  }
+
+  // ---------- Daftar Produk VIP RESS (sesuai list) ----------
+  const vipProducts = [
+    {
+      namaTampilan: "Paket VIP 3K (130 RESS) 🔥",
+      harga: "3K",
+      deskripsi: "🎁 130 RESS + RESS FRESH ",
+      kategori: "VIP RESS"
+    },
+    {
+      namaTampilan: "Paket VIP 5K (200 RESS) 🔥",
+      harga: "5K",
+      deskripsi: "🎁 200 RESS + RESS FRESH ",
+      kategori: "VIP RESS"
+    },
+    {
+      namaTampilan: "Paket VIP 7K (250 RESS) 🔥",
+      harga: "7K",
+      deskripsi: "🎁 250 RESS + RESS FRESH | FREE JEBOL VDA + GARANSI GANTI 300 RESS (1X)",
+      kategori: "VIP RESS"
+    },
+    {
+      namaTampilan: "Paket VIP 10K (350 RESS) 🔥",
+      harga: "10K",
+      deskripsi: "🎁 350 RESS + RESS FRESH | FREE JEBOL VDA + GARANSI GANTI 300 RESS (1X)",
+      kategori: "VIP RESS"
+    },
+    {
+      namaTampilan: "Paket VIP 15K (450 RESS) 🔥",
+      harga: "15K",
+      deskripsi: "🎁 450 RESS + RESS FRESH | FREE JEBOL VDA + GARANSI GANTI 300 RESS (1X)",
+      kategori: "VIP RESS"
+    },
+    {
+      namaTampilan: "Paket VIP 20K (600 RESS) 🔥",
+      harga: "20K",
+      deskripsi: "🎁 600 RESS + RESS FRESH | FREE JEBOL VDA + GARANSI GANTI 300 RESS (1X)",
+      kategori: "VIP RESS"
+    }
+  ];
+
+  // ---------- Daftar Produk Panel & Tim Jasteb ----------
+  const panelProducts = [
+    {
+      namaTampilan: "[PANEL] PT Jasteb",
+      harga: "5K",
+      deskripsi: "Akses Panel PT Jasteb, ready stock & full support admin",
+      kategori: "Panel & Tim"
+    },
+    {
+      namaTampilan: "[PANEL] Admin PT Jasteb",
+      harga: "10K",
+      deskripsi: "Hak Admin PT Jasteb, panel penuh + fitur manage member",
+      kategori: "Panel & Tim"
+    },
+    {
+      namaTampilan: "[PANEL] Buy Panel Jasteb",
+      harga: "5K",
+      deskripsi: "Akses Panel Jasteb / Team, ready stock, support 24 jam",
+      kategori: "Panel & Tim"
+    },
+    {
+      namaTampilan: "[PANEL] Own Jasteb",
+      harga: "15K",
+      deskripsi: "Akses Owner Jasteb, full kendali panel + hak istimewa",
+      kategori: "Panel & Tim"
+    },
+    {
+      namaTampilan: "[PANEL] Admin Own",
+      harga: "20K",
+      deskripsi: "Hak Admin Own Jasteb, kendali penuh tim & panel owner",
+      kategori: "Panel & Tim"
+    },
+    {
+      namaTampilan: "[PANEL] Team Jasteb",
+      harga: "25K",
+      deskripsi: "Akses Team Jasteb, fitur kolaborasi & prioritas update",
+      kategori: "Panel & Tim"
+    },
+    {
+      namaTampilan: "[PANEL] Admin Team",
+      harga: "30K",
+      deskripsi: "Hak Admin Team Jasteb, kelola seluruh tim & resource",
+      kategori: "Panel & Tim"
+    }
+  ];
+
+  // Render semua produk ke dalam container
+  function renderProducts() {
+    const container = document.getElementById('products-container');
+    if (!container) return;
+
+    let html = `
+      <!-- Kategori VIP RESS -->
+      <div class="category">
+        <div class="category-title">💫 LIST JASTEB VIIP 💫</div>
+        <div class="product-grid" id="vip-grid"></div>
+      </div>
+
+      <!-- Kategori PANEL & TIM -->
+      <div class="category">
+        <div class="category-title">🏢 LIST PANEL & TIM JASTEB</div>
+        <div class="product-grid" id="panel-grid"></div>
+      </div>
+    `;
+    container.innerHTML = html;
+
+    // Render VIP
+    const vipGrid = document.getElementById('vip-grid');
+    vipProducts.forEach(prod => {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      card.innerHTML = `
+        <div class="product-name">
+          ${prod.namaTampilan}
+          <span class="badge">🔥 HOT</span>
+        </div>
+        <div class="product-price">${prod.harga}<small> / paket</small></div>
+        <div class="product-desc">✨ ${prod.deskripsi}</div>
+        <button class="btn-buy">🛒 BUY SEKARANG</button>
+      `;
+      const btn = card.querySelector('.btn-buy');
+      btn.addEventListener('click', () => buyNow(prod));
+      vipGrid.appendChild(card);
+    });
+
+    // Render Panel
+    const panelGrid = document.getElementById('panel-grid');
+    panelProducts.forEach(prod => {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      card.innerHTML = `
+        <div class="product-name">
+          ${prod.namaTampilan}
+          <span class="badge">⚡ READY</span>
+        </div>
+        <div class="product-price">${prod.harga}<small> / akses</small></div>
+        <div class="product-desc">📌 ${prod.deskripsi}</div>
+        <button class="btn-buy">💸 BELI SEKARANG</button>
+      `;
+      const btn = card.querySelector('.btn-buy');
+      btn.addEventListener('click', () => buyNow(prod));
+      panelGrid.appendChild(card);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', renderProducts);
+</script>
+</body>
+</html>
